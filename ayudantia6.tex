@@ -1,0 +1,197 @@
+\documentclass[a4paper,oneside,10.5pt]{USMArt}
+
+\usepackage{personal}
+\usepackage{comment}
+
+\usepackage{biblatex}
+\addbibresource{bibliografia.bib}
+\nocite{*}
+
+\usepackage[letterpaper, left=2cm, right=2cm]{geometry}
+
+\title{Ayudantía 6 - Analisis I}
+\sigla{MAT-225 }
+\ramo{Analisis I}
+\profesor{Alberto Mercado}
+\semestre{2025-1}
+\author{Jorge Bravo}
+
+\DeclareMathOperator{\Imm}{Im}
+
+\begin{document}
+
+\maketitle
+\begin{prob}
+  Sean $(X, \langle \cdot, \cdot \rangle_{X})$ e $(Y, \langle \cdot, \cdot \rangle_{Y})$ espacios de Hilbert y $A: X \to Y$ una función lineal continua.
+
+  \begin{enumerate}
+          \item Para $y \in Y$, se define el operador
+          \begin{gather*}
+            \ell_{y} : X \to \RR\\
+            x \mapsto \langle Ax, y \rangle_{Y}
+          \end{gather*}
+          Pruebe que $\ell_{y} \in X^{*}$ y que existe un unico $w_{y} \in X$ tal que
+          \begin{equation*}
+            \ell_{y}(x) = \langle w_{y}, x \rangle_{X}
+          \end{equation*}
+
+    \item Considere la función
+          \begin{gather*}
+            A^{*}: Y \to X\\
+            y \mapsto w_{y}
+          \end{gather*}
+
+          Pruebe que $A^{*}$ es lineal y continua, además pruebe que
+          \begin{equation*}
+            ||A^{*}||_{\mathscr{L}(Y, X)} \leq ||A||_{\mathscr{L}(X, Y)}
+          \end{equation*}
+
+    \item Pruebe que existe un único $A^{*} \in \mathscr{L}(Y, X)$ que satisface
+          \begin{equation*}
+            \langle Ax, y \rangle_{X} = \langle x, A^{*}y \rangle_{Y}, \forall x \in X, \forall y \in Y
+          \end{equation*}
+
+          Ademas este satisface
+          \begin{equation*}
+            ||A^{*}||_{\mathscr{L}(Y, X)} = ||A||_{\mathscr{L}(X, Y)}
+          \end{equation*}
+  \end{enumerate}
+\end{prob}
+
+\begin{sol}\hfill
+  \begin{enumerate}
+    \item Dado $y \in Y$, definamos el funcional
+          \begin{gather*}
+            f_{y} : Y \to \RR\\
+            w \mapsto \inner{w}{y}_{Y}
+          \end{gather*}
+
+          Sabemos de clases que este es lineal y continuo. Luego notemos que $\ell = f_{y} \circ A$, dado que es
+          composición de funciones lineales, es lineal y por la misma razón continuo. Es decir $\ell \in X^{*}$.
+          Por el teorema de representacion de Riesz, sabemos que existe un único $w_{y} \in X$ tal que
+          \begin{equation*}
+            \ell(x) = \inner{w_{y}}{x}_{X}, \forall x \in X
+          \end{equation*}
+
+    \item Verifiquemos la linealidad de $A^{*}$, es decir queremos ver que $w_{y + \lambda z} = w_{y} + \lambda w_{z}$. Notemos que $w_{y + \lambda z}$ es caracterizado por ser el único elemento tal que
+          \begin{equation*}
+            \inner{Ax}{y + \lambda z}_{Y} = \inner{x}{w_{y + \lambda z}}_{X}, \forall x \in X
+          \end{equation*}
+
+          Verifiquemos que $w_{y + \lambda z}$ tambien lo satisface
+          \begin{align*}
+            \inner{x}{w_{y} + \lambda w_{z}}_{X} &= \inner{x}{w_{y}}_{X} + \lambda \inner{x}{w_{z}}_{X}\\
+                                             &= \inner{Ax}{y}_{Y} + \lambda\inner{Ax}{z}_{Y}\\
+                                            &= \inner{Ax}{y + \lambda z}_{Y}
+          \end{align*}
+
+          Por lo tanto $w_{y + \lambda z} = w_{y} + \lambda w_{z}$ lo que implica la linealidad de $A^{*}$. Verifiquemos que
+          es continua, sea $y \in Y$
+
+          \begin{align*}
+            ||A^{*}(y)||^{2}_{X} &= \inner{A^{*}y}{A^{*}y}_{X}\\
+                                 &= \inner{w_{y}}{A^{*}y}_{X}\\
+                                 &= \inner{AA^{*}y}{y}_{Y}\\
+                                 &\leq ||AA^{*}y||_{Y} ||y||_{Y}\\
+                                 &\leq ||A||_{\mathscr{L}(X, Y)} ||A^{*}y||_{X} ||y||_{Y}
+          \end{align*}
+
+          Dividiendo por $||A^{*}y||_{X}$ se tiene la continuidad, además notamos que $||A^{*}||_{\mathscr{L}(Y, X)} \leq ||A||_{\mathscr{L}(X, Y)}$.
+
+    \item La existencia de $A^{*}$ es resultado directo de la parte $(1)$ y $(2)$. Probemos la unicidad, supongamos
+          que existe otro operador $A_{2}^{*} : Y \to X$ que cumple la propiedad. Luego tendriamos que
+          \begin{equation*}
+            \inner{A^{*}y}{x}_{X} = \inner{Ax}{y}_{Y} = \inner{A_{2}^{*}y}{x} \implies \inner{(A^{*} - A_{2}^{*})y}{x}_{X} = 0, \forall x \in X, \forall y \in Y
+          \end{equation*}
+
+          Tomando $x = (A^{*} - A_{2}^{*})y$ tenemos que
+          \begin{equation*}
+            ||(A^{*} - A_{2}^{*})y||_{X}^{2} = \inner{(A^{*} - A_{2}^{*})y}{(A^{*} - A_{2}^{*})y} = 0
+          \end{equation*}
+
+          Con lo que $(A^{*} - A_{2}^{*})y = 0 \implies A^{*}y = A_{2}^{*}y$, es decir $A^{*} = A_{2}^{*}$. Notemos que
+          $A^{**} = A$, pues dado $x \in X$ e $y \in Y$ se tiene que
+          \begin{equation*}
+            \inner{Ax}{y}_{X} = \inner{x}{A^{*}y}_{Y}
+          \end{equation*}
+
+          Es decir cumple la propiedad de ser el adjunto de $A^{*}$. Por la parte $(2)$ aplicado a $A^{**}$ tenemos que
+          \begin{equation*}
+            ||A||_{\mathscr{L}(X, Y)} = ||A^{**}||_{\mathscr{L}(X, Y)} \leq ||A^{*}||_{\mathscr{L}(Y, X)} \leq ||A||_{\mathscr{L}(X, Y)}
+          \end{equation*}
+
+          Es decir $||A^{*}||_{\mathscr{L}(Y, X)} = ||A||_{\mathscr{L}(X, Y)}$.
+  \end{enumerate}
+\end{sol}
+
+\begin{prob}
+  Sea $(X, \inner{\cdot}{\cdot})$ un espacio de Hilbert, sea $r > 0$ y sea $C = B[0, r] = \overline{B(0, r)}$. Demuestre
+  que, para todo $x \in X$, x tiene una única proyección sobre $C$ y que esta dada por
+  \begin{equation*}
+    P_{C} x = \frac{r}{\max\{r, ||x||\}}x
+  \end{equation*}
+\end{prob}
+
+\begin{sol}
+  Notemos que $C$ es convexo, cerrado y no vació (lo primero lo demostramos en una ayudantía, lo segundo es por
+  definici\'on y lo tercer pues el $0$ pertenece). Por el teorema de la proyección, tenemos que existe una única
+  proyección sobre $C$ para todo elemento $x \in X$, la cual denotamos por $P_{C}x$, además esta se caracteriza por
+
+  \begin{equation*}
+    \inner{y - P_{C}x}{x - P_{C}x} \leq 0, \forall y \in C
+  \end{equation*}
+
+  Notemos que nuestra propuesta a proyeccion se restringe a la identidad sobre $C$, por lo tanto satisface la
+  caracterización sobre $C$. Supongamos que $x \in X$ y $||x|| > r$, luego tenemos que
+
+  \begin{align*}
+    \inner{y - \frac{r}{||x||} x}{x - \frac{r}{||x||} x} &= \inner{y - \frac{r}{||x||}x}{(1 - \frac{r}{||x||})x}\\
+                                                         &= (1 - \frac{r}{||x||})\inner{y - \frac{r}{||x||}x}{x}\\
+                                                         &= (1 - \frac{r}{||x||}) \inner{y}{x} - (1 - \frac{r}{||x||})\frac{r}{||x||} \inner{x}{x}\\
+                                                         &= (1 - \frac{r}{||x||})\inner{y}{x} - (1 - \frac{r}{||x||}) r ||x||\\
+                                                         &= (1 - \frac{r}{||x||})(\inner{y}{x} - r ||x||)
+  \end{align*}
+
+  Dado que $r < ||x||$, tenemos que $1 - \frac{r}{||x||} > 0$, además la desigualdad de Cauchy-Schwartz nos dice que
+  $\inner{y}{x} \leq ||y|| \cdot ||x|| \leq r||x||$, con lo que tenemos que el ultimo termino es menor o igual a $0$,
+  lo que muestra que nuestra candidato cumple la caracterizacion de la proyección.
+\end{sol}
+
+\begin{prob}
+  Sea $(H, \inner{\cdot}{\cdot})$ un espacio de Hilbert.
+  \begin{enumerate}
+  \item Probar que si, $\{x_{n}\}_{n \in \NN} \subset H$ es ortonormal, entonces $||x_{n} - x_{m}|| = \sqrt{2}, \forall n \neq m$.
+  \item Sea $M \subseteq H$ un s.e.v. de $H$. Demuestre que $\overline{M} = M^{\bot \bot}$.
+    \item Sea $C \subseteq H$ un subconjunto no vacio de $H$. Demuestre que el subespacio generado por
+          $C$ es denso si y sólo si $C^{\bot} = \{0\}$.
+  \end{enumerate}
+\end{prob}
+
+\begin{sol}\hfill
+  \begin{enumerate}
+    \item Esto es directo del teorema de pitagoras, pues si $n \neq m$ entonces $x_{n}$ es ortogonal a $-x_{m}$, entonces
+          \begin{equation*}
+            ||x_{n} - x_{m}||^{2} = ||x_{n}||^{2} + ||x_{m}||^{2} = 1 + 1 = 2
+          \end{equation*}
+          tomando raiz se obtiene el resultado.
+    \item Notemos que $\overline{M} \subseteq M^{\bot \bot}$, pues si $x \in \overline{M}$, entonces existe una
+          sucesion $(x_{n})_{n \in \NN} \subseteq M$ tal que $x_{n} \to x$. Luego si $y \in M^{\bot}$, tenemos que
+          \begin{equation*}
+            \inner{x}{y} = \lim_{n \to \infty} \inner{x_{n}}{y} = 0
+          \end{equation*}
+
+          Es decir $x \in M^{\bot \bot}$. La otra inclusion es analoga a la demostracion de la ayudantia pasada usando
+          Hahn-Banach geometrico.
+    \item Directo del resultado anterior, pues si $C^{\bot} = \{0\} \implies \langle C \rangle^{\bot} = \{0\} \implies \overline{\langle C \rangle} = \langle C \rangle^{\bot \bot} = H$. Si el subespacio generado por $C$ es denso,
+          entonces tenemos que
+          \begin{equation*}
+            H = \overline{\langle C \rangle} = \langle C \rangle^{\bot \bot}
+          \end{equation*}
+
+          En particular tenemos que para todo $x \in H$ y para todo $y \in \langle C \rangle^{\bot}$ $\inner{x}{y} = 0$
+          lo que implica $y = 0$. Es decir $\langle C \rangle^{\bot} = \{0\}$, lo cual implica que $C^{\bot} = \{0\}$,
+          pues si existiera algun elemento $y \in C^{\bot}$ entonces $y \in \langle C \rangle^{\bot}$ pues los elementos del generado son combinaciones lineales y el producto interno es bilineal.
+  \end{enumerate}
+\end{sol}
+
+\end{document}
