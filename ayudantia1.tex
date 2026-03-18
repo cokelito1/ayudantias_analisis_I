@@ -7,8 +7,8 @@
 \title{Ayudantía 1 - Analisis I}
 \sigla{MAT-225 }
 \ramo{Analisis I}
-\profesor{Alberto Mercado}
-\semestre{2025-1}
+\profesor{Sebastian Opazo}
+\semestre{2026-1}
 \author{Jorge Bravo}
 
 \begin{document}
@@ -48,7 +48,8 @@
     (f, g) \mapsto \sup_{x \in [0, 1]} |f(x) - g(x)|
   \end{gather*}
 
-  Muestre que $d$ esta bien definida y $(\mathcal{C}([0, 1]), d)$ es un espacio métrico.
+  Muestre que $d$ esta bien definida y $(\mathcal{C}([0, 1]), d)$ es un espacio métrico. Describa de manera
+  cualitativa las vecindades de una funcion $f \in \mathcal{C}([0, 1])$
 \end{prob}
 
 \begin{sol}
@@ -93,8 +94,7 @@
   Supongamos que $\theta \subset X$ es abierto. Veamos que $X \setminus \theta$ es cerrado. Sea $x \in \overline{X \setminus \theta}$ y $\epsilon > 0$, luego $B(x, \epsilon) \cap (X \setminus \theta) \neq \emptyset$, por lo tanto $x \notin \theta$, pues si estuviera en $\theta$ existiría $\epsilon_{0} > 0$ tal que $B(x, \epsilon_{0}) \cap X \setminus \theta \neq \emptyset$ y $B(x, \epsilon_{0}) \subset \theta$. Es decir $\overline{X \setminus \theta} \subset X \setminus \theta$. La otra inclusión viene de una proposición de clases y por lo tanto es cerrado.
   \newline
 
-  Supongamos que $X \setminus \theta \subset X$ es cerrado, veamos que $\theta$ es abierto. Sea $x \in \theta$, si suponemos que para todo $\varepsilon > 0$, $B(x, \varepsilon)$ no esta contenido en $\theta$, esto significa que $B(x, \varepsilon) \cap \theta \neq \emptyset$, dado que se cumpliría para todo $\varepsilon$, esto implica que $x \in \overline{X \setminus \theta} = X \setminus \theta$, contradicción.
-  Por lo tanto $\theta$ es abierto.
+  Supongamos que $\theta$ no es abierto. Luego existe un punto $x_0 \in \theta$ de tal forma que para todo $\varepsilon > 0, B(x_0, \varepsilon)$ no esta contenida en $\theta$. Es decir para todo $\varepsilon > 0, B(x, \varepsilon) \cap (X \setminus \theta) \neq \emptyset$. Por definicion de cerradura, $x_0 \in \overline{X \setminus \theta}$, pero $x_0 \in \theta$ y por lo tanto $X  \setminus \theta$ no es cerrado.
 \end{sol}
 
 \begin{prob}
