@@ -111,7 +111,10 @@ Considere $E = \{\frac{1}{n} \; | \; n \in \NN\} \subseteq \RR$
 \end{prob}
 
 \begin{sol}
-  
+  Mostremos la doble inclusi\'on, sea $x \in \overline{E}$, si $x \in E$ la inclusion es obvia, si $x \notin E$
+  esto siginifica, por definicion de cerradura, que para todo $\varepsilon > 0$, $B(x, \varepsilon) \cap E \neq \emptyset$, pero notemos que el elemento que esta en esa interseccion no puede ser $x$, pues $x \notin E$. Con lo que se tiene que $x \in E'$.
+
+  Ahora la otra inclusion, sea $x \in E \cup E'$, si $x \in E \implies x \in \overline{E}$, si $x \in E'$, entonces tenemos que para todo $\varepsilon > 0$, $E \cap B(x, \varepsilon) \neq \emptyset$ con lo que se tiene que $x \in \overline{E}$.
 \end{sol}
 
 \begin{prob}
