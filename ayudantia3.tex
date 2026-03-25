@@ -1,0 +1,61 @@
+\documentclass{USMArt}
+\usepackage{personal}
+\usepackage{comment}
+
+\usepackage[letterpaper, left=2cm, right=2cm]{geometry}
+
+\title{Ayudantía 2 - Analisis I}
+\sigla{MAT-225 }
+\ramo{Analisis I}
+\profesor{Sebastian Opazo}
+\semestre{2026-1}
+\author{Jorge Bravo}
+
+\begin{document}
+
+\maketitle
+
+\begin{prob}[Caracterizaci\'on topologica de convergencia]
+  Sea $(X, d)$ y $(x_n)_{n \in \NN} \subseteq X$. Muestre que $x_n \to x$ si y solamente si para todo abierto
+  $\theta \subseteq X$ tal que $x \in \theta$ entonces existe $N \in \NN$ tal que si $n > N$ entonces $x_n \in \theta$.
+\end{prob}
+
+\begin{sol}
+  $(\implies)$ Supongamos que $x_n \to x$. Sea $\theta \subseteq X$ abierto tal que $x \in X$.
+  Luego existe $\varepsilon > 0$ tal que $B(x, \varepsilon) \subseteq \theta$. Por definici\'on de convergencia
+  existe $N \in \NN$ de tal forma que si $n > N$, entonces $d(x_n, x) < \varepsilon$, pero esto ultimo implica
+  que $x_n \in B(x, \varepsilon) \subseteq \theta$.
+
+  $(\Longleftarrow)$ Sea $\varepsilon > 0$, luego sabemos que $B(x, \varepsilon)$ es un abierto que contiene
+  a $x$, por hipotesis existe $N \in \NN$ de tal forma que si $n > N$, entonces $x_n \in B(x, \varepsilon)$.
+  Por lo tanto $d(x_n, x) < \varepsilon$ si $n > N$. Es decir $x_n \to x$.
+\end{sol}
+
+\begin{prob}
+  Pruebe que el espacio $(\mathcal{C}([-1,1]), ||\cdot||_1)$ no es completo.
+\end{prob}
+
+\begin{sol}
+  Considere la sucesion de funciones continuas definida por
+  \begin{equation*}
+    f_n(x) = \begin{cases}
+      0  & -1 \leq x < 0\\
+      nx & 0 \leq x \leq \frac{1}{n}\\
+      1  & \frac{1}{n} \leq x \leq 1
+      \end{cases}
+  \end{equation*}
+
+  Verifiquemos que es de Cauchy, sin perdida de generalidad, supongamos que $n < m$, luego
+
+  \begin{align*}
+    ||f_n - f_m||_{\mathcal{C}([-1, 1])} &= \int_{-1}^1 |f_n(x) - f_m(x)| dx\\
+                                         &= \int_{-1}^0 |f_n(x) - f_m(x)| dx \int_0^{\frac{1}{m}} |f_n(x) - f_m(x)| dx\\
+                                         &+ \int_{\frac{1}{m}}^{\frac{1}{n}} |f_n(x) - f_m(x)| dx+ \int_{\frac{1}{n}}^1 |f_n(x) - f_m(x)| dx\\
+                                         &= \int_0^{\frac{1}{m}} mx dx + \int_{\frac1m}^{\frac{1}{n}} (m - n)x dx\\
+                                         &= m\frac{1}{2m^2} + (m - n) (\frac{1}{2n^2} - \frac{1}{2m^2})\\
+                                         &= \frac{1}{2}(\frac{1}{m} + \frac{(m-n)m^2 - (m-n)n^2}{m^2n^2})\\
+                                         &= \frac{1}{2}(mn^2 + m^3 - m^2n - mn^2 + n^3)
+  \end{align*}
+\end{sol}
+
+\end{document}

@@ -1,0 +1,217 @@
+\documentclass[a4paper,oneside,10.5pt]{USMArt}
+
+\usepackage{personal}
+\usepackage{comment}
+
+\usepackage{biblatex}
+\addbibresource{bibliografia.bib}
+\nocite{*}
+
+\usepackage[letterpaper, left=2cm, right=2cm]{geometry}
+
+\title{Ayudantía 5 - Analisis I}
+\sigla{MAT-225 }
+\ramo{Analisis I}
+\profesor{Alberto Mercado}
+\semestre{2025-1}
+\author{Jorge Bravo}
+
+\DeclareMathOperator{\Imm}{Im}
+
+\begin{document}
+
+\maketitle
+
+\begin{prob}
+  Sean $E, F$ espacios vectoriales normados. Pruebe que si $f : E \to F$ es una isometria lineal, entonces
+  $f$ es inyectiva.
+\end{prob}
+
+\begin{sol}
+  Sea $x, y \in E$ tales que $f(x) = f(y)$, luego tenemos que
+  \begin{equation*}
+    ||x - y||_{E} \overset{\text{isom.}}{=} ||f(x - y)||_{F} = ||f(x) - f(y)||_{F} = 0
+  \end{equation*}
+
+  Dado qeu $||x - y||_{E} = 0 \implies x = y$. Es decir $f$ es inyectiva.
+\end{sol}
+
+\begin{prob}
+  Sea $(c_{n})_{n \in \NN} \in \ell^{\infty}$ y $(x_{n})_{n \in \NN} \in \ell^{1}$. Pruebe que
+  \begin{enumerate}
+    \item $(c_{n} x_{n})_{n \in \NN} \in \ell^{1}$\\
+    \item Defina la funcion
+          \begin{align*}
+            f_{c} : \ell^{1} &\to \RR\\
+            (y_{n})_{n \in \NN} &\mapsto \sum_{n = 1}^{\infty} c_{n} y_{n}
+          \end{align*}
+
+          Muestre que $f_{c} \in (\ell^{1})^{\star}$, ademas muestre que $||c_{n}||_{\ell^{\infty}} \geq ||f_{c}||_{(\ell^{1})^{\star}}$
+    \item Pruebe que si $f \in (\ell^{1})^{\star}$ entonces existe $c \in \ell^{\infty}$ tal que $f = f_{c}$ y
+          $||c_{n}||_{\ell^{\infty}} \leq ||f_{c}||$
+    \item $\ell^{\infty}$ es isometricamente isomorfo a $(\ell^{1})^{\star}$
+  \end{enumerate}
+\end{prob}
+
+\begin{sol}
+  \begin{enumerate}
+    \item Veamos que $(c_{n} x_{n})_{n \in \NN} \in \ell^{1}$. Notemos que
+          \begin{equation*}
+            ||(c_{n}x_{n})_{n \in \NN}||_{1} = \sum_{n = 1}^{\infty} |c_{n} x_{n}| = \sum_{n = 1}^{\infty} |c_{n}| |x_{n}| \leq ||(c_{n})_{n \in \NN}||_{\infty} \sum_{n = 1}^{\infty} |x_{n}| < \infty
+          \end{equation*}
+
+          Con lo que se tiene que $(c_{n} x_{n})_{n \in \NN} \in \ell^{1}$.
+
+    \item Necesitamos ver que la funci\'on es lineal y continua, verifiquemos la linealidad primero. Sea $\alpha \in \RR$, $(x_{n})_{n \in \NN}, (y_{n})_{n \in \NN} \in \ell^{1}$, luego tenemos que
+          \begin{align*}
+            f_{c}(\alpha (x_{n})_{n \in \NN} + (y_{n})_{n \in \NN}) &= f_{c}((\alpha x_{n} + y_{n})_{n \in \NN})\\ &= \sum_{n = 1}^{\infty} c_{n} (\alpha x_{n} + y_{n})\\ &= \alpha \sum_{n = 1}^{\infty} c_{n} x_{n} + \sum_{n = 1}^{\infty} c_{n} y_{n}\\ &= \alpha f_{c}((x_{n})_{n \in \NN}) + f_{c}((y_{n})_{n \in \NN})
+          \end{align*}
+
+          Por lo que es lineal. Verifiquemos la continuidad, dado que es lineal solo basta ver que es acotada. Sea $(x_{n})_{n \in \NN} \in \ell^{1}$, luego tenemos que
+          \begin{equation*}
+            |f_{c}((x_{n})_{n \in \NN})| = |\sum_{n = 1}^{\infty} c_{n} x_{n}| \leq \sum_{n = 1}^{\infty} |c_{n} x_{n}| \leq ||(c_{n})_{n \in \NN}||_{\infty} \cdot ||(x_{n})_{n \in \NN}||_{1}
+          \end{equation*}
+
+          Por lo tanto $f_{c} \in (\ell^{1})^{\star}$ y $||f_{c}||_{\star} \leq ||(c_{n})_{n \in \NN}||_{\infty}$
+
+    \item Sea $f \in (\ell^1)^{\star}$, definamos la sucesion $(c_{n})_{n \in \NN}$ mediante
+          \begin{equation*}
+            c_{n} = f(e_{n}), \forall n \in \NN
+          \end{equation*}
+
+          Verifiquemos que $(c_{n})_{n \in \NN} \in \ell^{\infty}$, en efecto pues tenemos que
+          \begin{equation*}
+            |c_{n}| = |f(e_{n})| \leq ||f||_{\star} \cdot ||e_{n}||_{\ell^{1}} = ||f||_{\star}
+          \end{equation*}
+
+          Por lo tanto $(c_{n})_{n \in \NN} \in \ell^{\infty}$ y $||(c_{n})_{n \in \NN}||_{\infty} \leq ||f||_{\star}$.
+          Veamos que $f_{c} = f$. Sea $(x_{n})_{n \in \NN}$, luego tenemos que
+          \begin{align*}
+            f_{c}((x_{n})_{n \in \NN}) &= f_{c}(\sum_{n = 1}^{\infty} x_{n} e_{n})\\
+                                       &\overset{cont.}{=} \lim_{n \to \infty} f_{c}(\sum_{k = 1}^{n} x_{n}e_{n})\\
+                                       &= \sum_{n = 1}^{\infty} x_{n} f_{c}(e_{n})\\
+                                       &= \sum_{n = 1}^{\infty} x_{n} f(e_{n})\\
+                                       &= f(\sum_{n = 1}^{\infty} x_{n} e_{n})\\
+                                       &= f((x_{n})_{n \in \NN}).
+          \end{align*}
+
+          Con lo que $f_{c} = f$.
+
+    \item Definamos la siguiente funci\'on
+          \begin{gather*}
+            f : \ell^{\infty} \to (\ell^{1})^{\star}\\
+            (c_{n})_{n \in \NN} \mapsto f_{c}
+          \end{gather*}
+
+          Esta funcion esta bien definida por la parte 2. Es sobreyectiva por la parte $3$. Notemos que la funcion
+          $f$ es lineal (verificar), por la parte $1$, obtenemos que la funcion es continua, juntando $1$ y $3$
+          obtenemos que la funcion es una isometria y por el problema $1$ es inyectiva. Por lo tanto los espacios son
+          isometricamente isomorfos.
+  \end{enumerate}
+\end{sol}
+
+\begin{prob}
+  Sea $E$ un espacio vectorial normado.
+
+  \begin{enumerate}
+
+          \item Considere $x \in E$ y defina el siguiente funcional
+  \begin{gather*}
+    J_{x} : E^{\star} \to \RR\\
+    \ell \mapsto \ell(x)
+  \end{gather*}
+  Pruebe que $J_{x}$ es continuo y que la funcion
+
+  \begin{gather*}
+    J : E \to E^{\star \star}\\
+    x \mapsto J_{x}
+  \end{gather*}
+
+  Es una inclusion isometrica.
+
+  \item Muestre que si $E$ es finito dimensional entonces $J$  es sobreyectivo.
+  \item Muestre que si $E$ no es completo entonces $J$ no es sobreyectivo.
+ \end{enumerate}
+\end{prob}
+
+\begin{sol}
+  \begin{enumerate}
+    \item Sea $x \in E$, es facil ver que $J_{x}$ es lineal (verificar), veamos que es continua. Dado que es lineal solo
+          hemos de verificar que es acotada, sea $\ell \in E^{\star}$, luego tenemos que
+          \begin{equation*}
+            |J_{x}(\ell)| = |\ell(x)| \leq ||\ell||_{\star} \cdot ||x||_{E}
+          \end{equation*}
+
+          Dado que $x$ es fijo, tenemos la continuidad. Notemos que esto tambien muestra que
+          $||J_{x}||_{\star \star} \leq |x||_{E}$. Luego la funci\'on $J$ esta bien definida. Verificar que es lineal.
+          Veamos que es una isometria, lo cual implicara que sea una inclusion, es decir inyectiva, al igual que la continuidad.
+
+          Notemos que
+          \begin{equation*}
+            ||J_{x}||_{\star \star} = \sup_{\ell \in E^{\star}, ||\ell||_{\star} = 1} |J_{x}(\ell)| = \sup_{\ell \in E^{\star}, ||\ell||_{\star} = 1} |\ell(x)| \overset{\text{Cor. H.B.}}{=} ||x||_{E}
+          \end{equation*}
+
+          Por lo tanto es una isometria, con lo que obtenemos que es continua y por el problema $1$ es inyectiva.
+
+    \item Recordemos de algebra lineal que si $E$ es de dimension finita entonces
+          \begin{equation*}
+            \dim E = \dim E^{\star} = \dim E^{\star \star}
+           \end{equation*}
+
+          Dado que en la parte $1$ demostramos que $J$ es inyectiva, tenemos que $\dim \ker J = 0$, luego por
+          el teorema de la dimension
+          \begin{equation*}
+            \dim \ker J + \dim \Imm J = \dim E \implies \dim \Imm J = \dim E
+          \end{equation*}
+
+          Luego $\Imm J = E^{\star \star}$ pues $\Imm J \subseteq E^{\star \star}$ y tienen la misma dimension.
+
+    \item Esto es equivalente a mostrar que si $J$ es sobreyectivo, entonces $E$ es completo. Supongamos que
+          $J$ es sobreyectivo, sea $(x_{n})_{n \in \NN} \subseteq E$ una sucesion de Cauchy. Dado que $J$ es una
+          isometria, tenemos que $(J_{x_{n}})_{n \in \NN} \subseteq E^{\star \star}$ es Cauchy, notemos que $E^{\star \star} = \mathscr{L}(E^{\star}, \RR)$ es completo, por lo tanto la sucesion converge a algun elemento $f \in E^{\star \star}$. Dado que $J$ es sobre, $f = J_{x}$ para un unico $x \in E$, de nuevo dado que $J$ es isometria, tenemos que $x_{n} \to x$. Por lo tanto $E$ es completo es completo.
+  \end{enumerate}
+\end{sol}
+
+\begin{prob}
+  Sea $E$ un espacio de Banach. Sea $M \subseteq E$, definimos el ortogonal como
+  \begin{equation*}
+    M^{\bot} = \{ \ell \in E^{\star} \; | \; \ell(x) = 0, \forall x \in M\} \subseteq E^{\star}
+  \end{equation*}
+
+  Si $N \subseteq E^{\star}$ definimos el ortogonal por
+  \begin{equation*}
+    N^{\bot} = \{ x \in E \; | \; \ell(x) = 0, \forall \ell \in N\} \subseteq E
+  \end{equation*}
+
+  Sea $M \subseteq E$ un sub espacio vectorial, pruebe que
+  \begin{equation*}
+    (M^{\bot})^{\bot} = \overline{M}
+  \end{equation*}
+\end{prob}
+
+\begin{sol}
+  Por definicion tenemos que
+  \begin{equation*}
+    (M^{\bot})^{\bot} = \{x \in E \; | \; \ell(x) = 0, \forall \ell \in M^{\bot}\}
+  \end{equation*}
+  
+  Sea $x \in \overline{M}$, luego existe una sucesion $(x_{n}) \subseteq M$ tal que $x_{n} \to x$, sea $\ell \in M^{\bot}$, tenemos que
+  \begin{equation*}
+    \ell(x_{n}) = 0 \implies \ell(x) = \lim_{n \to \infty} \ell(x_{n}) = 0
+  \end{equation*}
+
+  Por lo tanto $x \in (M^{\bot})^{\bot}$, es decir $\overline{M} \subseteq (M^{\bot})^{\bot}$.
+
+  Procedamos por contradiccion. Supongamos que existe $x \in (M^{\bot})^{\bot}$ tal que $x \notin \overline{M}$. Notemos que $\{x\} \subseteq E$ es
+  compacto y convexo, $\overline{M}$ es convexo, cerrado y $\overline{M} \cap \{x\} = \emptyset$, por el teorema de hahn banach version $2$ existe $\ell \in E^{\star}$ tal que $\ell(y) < \gamma < \ell(x), \forall y \in M$, veamos que $\ell(y) = 0, \forall y \in \overline{M}$, supongamos que $\ell(y) \neq 0$ para algun $y \in \overline{M}$, luego podemos considerar $\frac{\gamma + 1}{\ell(y)} \cdot y \in \overline{M}$, pues $\overline{M}$ es un sub e.v., pero notemos que
+  \begin{equation*}
+    \ell(\frac{\gamma + 1}{\ell(y)} y) = \gamma + 1 < \gamma
+  \end{equation*}
+
+  Contradiccion, por lo tanto $\ell(y) = 0, \forall y \in \overline{M}$. Luego tenemos que $\ell(y) = 0 < \ell(x)$, contradiccion, pues $\ell \in M^{\bot}$, pero $\ell(x) \neq 0$ y supusimos que $x \in (M^{\bot})^{\bot}$.
+
+  Por lo tanto $\overline{M} = (M^{\bot})^{\bot}$.
+
+\end{sol}
+
+\end{document}

@@ -1,0 +1,56 @@
+\documentclass[a4paper,oneside,10.5pt]{USMArt}
+
+\usepackage{personal}
+\usepackage{comment}
+
+\usepackage{biblatex}
+\addbibresource{bibliografia.bib}
+\nocite{*}
+
+\usepackage[letterpaper, left=2cm, right=2cm]{geometry}
+
+\title{Ayudantía 5 - Analisis I}
+\sigla{MAT-225 }
+\ramo{Analisis I}
+\profesor{Alberto Mercado}
+\semestre{2025-1}
+\author{Jorge Bravo}
+
+\DeclareMathOperator{\Imm}{Im}
+
+\begin{document}
+
+\maketitle
+
+\begin{prob}
+  Sea $(X, \inner{\cdot}{\cdot})$ un espacio de Hilbert y $\ell \in \mathscr{L}(X)$ autoadjunto, es decir
+  \begin{equation*}
+    \inner{\ell(x)}{y} = \inner{x}{\ell(y)}, \forall x, y \in X.
+  \end{equation*}
+
+  Considere las funciones $\varphi : X \to \RR$ y $f : X \setminus \{0\} \to \RR$ definidas por
+  \begin{gather*}
+    \varphi(x) = \inner{\ell(x)}{x}\\
+    f(x) = \frac{\inner{\ell(x)}{x}}{\inner{x}{x}}
+  \end{gather*}
+
+  \begin{enumerate}
+    \item Muestre que $\varphi: X \to \RR$ es Frechet diferenciable y calcule su diferencial.
+    \item Pruebe que $f : X \setminus \{0\} \to \RR$ es Frechet diferenciable y calcule su diferencial.
+    \item Demuestre que un elemento no nulo $\overline{x} \in X$ satisface $Df(\overline{x}) = 0$ si y solamente
+          si, existe $\lambda \in \RR$ tal que $\ell(\overline{x}) = \lambda \overline{x}$, es decir $\overline{x}$
+          es un vector propio de $\ell$.
+  \end{enumerate}
+\end{prob}
+
+\begin{sol}\hfill
+  \begin{enumerate}
+    \item Sea $x, d \in X$, calculemos $D\varphi(x ; d)$
+          \begin{align*}
+            D\varphi(x;d) &= \lim_{t \to 0} \frac{\varphi(x + td) - \varphi(x)}{t}\\
+                          &= \lim_{t \to 0} \frac{\inner{\ell(x + td)}{x + td} - \inner{\ell(x)}{x}}{t}
+          \end{align*}
+  \end{enumerate}
+\end{sol}
+
+\end{document}

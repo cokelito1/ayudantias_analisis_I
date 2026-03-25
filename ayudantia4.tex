@@ -1,0 +1,153 @@
+\documentclass[a4paper,oneside,10.5pt]{USMArt}
+
+\usepackage{personal}
+\usepackage{comment}
+
+\usepackage{biblatex}
+\addbibresource{bibliografia.bib}
+\nocite{*}
+
+\usepackage[letterpaper, left=2cm, right=2cm]{geometry}
+
+\title{Ayudantía 4 - Analisis I}
+\sigla{MAT-225 }
+\ramo{Analisis I}
+\profesor{Alberto Mercado}
+\semestre{2025-1}
+\author{Jorge Bravo}
+
+\DeclareMathOperator{\Imm}{Im}
+
+\begin{document}
+
+\maketitle
+
+\begin{prob}
+  Sean $(X, ||\cdot||_{X})$ e $(Y, ||\cdot||_{Y})$ espacios vectoriales normados y $T: X \to Y$ una funcion lineal y
+  continua. Si $X$ es Banach y existe $c > 0$ tal que
+  \begin{equation*}
+    ||x||_{X} \leq c||T(x)||_{Y}
+  \end{equation*}
+
+  Demuestre que la imagen de $T$ es una subespacio vectorial cerrado de $Y$.
+\end{prob}
+
+\begin{sol}
+  De álgebra lineal, sabemos que la imagen de una transformación lineal siempre es un espacio vectorial. Por lo tanto
+  tenemos que $\Imm T$ es un subepacio vectorial de $Y$. Probemos que $\Imm T$ es cerrado,
+  sea $(y_{n})_{n \in \NN} \subset \Imm T$ una sucesion convegente, es decir $\lim_{n \to \infty} y_{n} = y$, queremos ver
+  que $y \in \Imm T$. Dado que $y_{n} \in \Imm T$ para todo $n \in \NN$, entonces existe algun $x_{n} \in X$ de tal forma
+  que $f(x_{n}) = y_{n}$. Consideremos la sucesion $(x_{n})_{n \in \NN} \subseteq X$. Dado que $(y_{n})_{n \in \NN}$ es
+  convergente, entonces de de Cauchy, es decir dado $\varepsilon > 0$, existe $N \in \NN$ de tal forma que si $n, m > N$
+  entonces
+  \begin{equation*}
+    ||y_{n} - y_{m}||_{Y} < \varepsilon
+  \end{equation*}
+
+  Veamos que $(x_{n})_{n \in \NN}$ es de Cauchy. Sea $\varepsilon > 0$, luego existe $N \in \NN$, de tal forma que si
+  $n, m > N$
+  \begin{equation*}
+    ||y_{n} - y_{m}||_{Y} < \frac{\varepsilon}{c}
+  \end{equation*}
+
+  Por la desigualdad de la hipotesis
+  \begin{equation*}
+    ||x_{n} - x_{m}||_{X} \leq c||y_{n} - y_{m}||_{Y} < \varepsilon
+  \end{equation*}
+
+  Con lo que tenemos que la sucesion $(x_{n})_{n \in \NN}$ es de Cauchy. Dado que $X$ es Banach, la sucesion converge.
+  Notemos que
+  \begin{equation*}
+    y = \lim_{n \to \infty} y_{n} = \lim_{n \to \infty} T(x_{n}) = T(x)
+  \end{equation*}
+
+  Por lo tanto $y \in \Imm T$, es decir $\Imm T$ es cerrado.
+\end{sol}
+
+\begin{prob}
+  Sean $(X, ||\cdot||_{X})$ e $(Y, ||\cdot||_{Y})$ dos espacios vectoriales normados y $\mathscr{A}(X, Y)$ el conjunto
+  de las funciones acotadas de $X$ a $Y$, es decir,
+  \begin{equation*}
+    \mathscr{A}(X, Y) = \{f : X \to Y \; | \; \sup_{x \in X} ||f(x)||_{Y} < \infty\}
+  \end{equation*}
+  dotado de la norma
+
+  \begin{equation*}
+    ||f||_{\infty} = \sup_{x \in X} ||f(x)||_{Y}
+  \end{equation*}
+
+  Pruebe que $\mathscr{A}(X, Y)$ es un e.v.n. y que si $Y$ es Banach, entonces $\mathscr{A}(X, Y)$ es Banach.
+\end{prob}
+
+\begin{sol}
+  Notemos que la suma de dos funciones en $\mathscr{A}(X, Y)$ esta en el espacio y la multiplicacion por escalar tambien. A demas el $0$ es una funcion acotada. Por lo tanto tenemos que $\mathscr{A}(X, Y)$ es una espacio vectorial.
+
+  Veamos que la norma es en efecto un norma. Dado que $||f(x)|| \geq 0, \forall x \in X$, tenemos que
+  \begin{equation*}
+    ||f||_{\infty} \geq 0
+  \end{equation*}
+
+  La norma de la funcion $0$ es $0$. Si $||f||_{\infty} = 0 \implies \sup_{x \in X} ||f(x)|| = 0$, dado que $||f(x)|| \geqe 0$, tenemos qeu $||f(x)|| = 0, \forall x \in X \implies f(x) = 0, \forall x \in X$.
+
+  Sea $\lambda \in \RR$, entonces tenemos que
+  \begin{equation*}
+    || \lambda f||_{\infty} = \sup_{x \in X} ||\lambda f(x)|| = \sup_{x \in X} |\lambda| \cdot ||f(x)|| = |\lambda| ||f||_{\infty}
+  \end{equation*}
+
+  Verifiquemos la desigualdad triangular. Sean $f, g \in \mathscr{A}(X, Y)$, entonces tenemos que
+  \begin{equation*}
+    ||f + g||_{\infty} = \sup_{x \in X} ||f(x) + g(x)||  \leq \sup_{x \in X} ||f(x)|| + ||g(x)|| \leq \sup_{x \in X} ||f(x)|| + \sup_{x \in X} ||g(x)|| = ||f||_{\infty}+ ||g||_{\infty}
+  \end{equation*}
+
+  Por lo tanto se verifica la desigualdad triangular. Por lo que demostramos que el espacio es un e.v.n. Supongamos $Y$
+  Banach ahora, consideremos una sucesion de Cauchy $(f_{n})_{n \in \NN} \subseteq \mathscr{A}(X, Y)$, es decir
+  para todo $\varepsilon > 0$, existe $N \in \NN$ de tal forma que si $n,m > N$ entonces $||f_{n} - f_{m}||_{\infty} < \varepsilon$. Es decir
+  \begin{equation*}
+    ||f_{n}(x) - f_{m}(x)|| \leq \sup_{x \in X} ||f_{n}(x) - f_{m}(x)|| < \varepsilon
+  \end{equation*}
+
+  Por lo tanto para todo $x \in X$, tenemos que la sucesion $(f_{n}(x))_{n \in \NN} \subseteq Y$ es Cauchy, dado que $Y$
+  es completo, estas convergen. Verifiquemos que la funcion
+  \begin{align*}
+    f : X &\to Y\\
+    x &\mapsto \lim_{n \to \infty} f_{n}(x)
+  \end{align*}
+
+  Es acotada y ademas $\lim_{n \to \infty} f_{n} = f$ en $\mathscr{A}(X, Y)$. Notemos que
+  \begin{equation*}
+    ||f||_{\infty} = ||f - f_{n}||_{\infty} + ||f_{n}||_{\infty} \leq ....
+  \end{equation*}
+\end{sol}
+
+\begin{prob}
+  Sea $(c_{n})_{n \in \NN} \in \ell^{\infty}$ y $(x_{n})_{n \in \NN} \in \ell^{1}$. Pruebe que
+  \begin{enumerate}
+    \item $(c_{n} x_{n})_{n \in \NN} \subseteq \ell^{1}$\\
+    \item Defina la funcion
+          \begin{align*}
+            f_{c} : \ell^{1} &\to \RR\\
+            (y_{n})_{n \in \NN} &\mapsto \sum_{n = 1}^{\infty} c_{n} y_{n}
+          \end{align*}
+
+          Muestre que $f_{c} \in (\ell^{1})^{\star}$, ademas muestre que $||c_{n}||_{\ell^{\infty}} \geq ||f_{c}||_{(\ell^{1})^{\star}}$
+    \item Pruebe que si $f \in (\ell^{1})^{\star}$ entonces existe $c \in \ell^{\infty}$ tal que $f = f_{c}$ y
+          $||c_{n}||_{\ell^{\infty}} \leq ||f_{c}||$
+    \item $\ell^{\infty}$ es isometricamente isomorfo a $(\ell^{1})^{\star}$
+  \end{enumerate}
+\end{prob}
+
+\begin{sol}
+  Notemos que
+  \begin{equation*}
+    \sum_{n = 1}^{\infty} |c_{n} \cdot x_{n}| = \sum_{n = 1}^{\infty} |c_{n}| \cdot |x_{n}| \leq ||c_{n}||_{\ell^{\infty}} \sum_{n = 1}^{\infty} |x_{n}| = ||c_{n}||_{\ell^{\infty}} \cdot ||x_{n}||_{\ell^{1}} < \infty
+  \end{equation*}
+
+  Por lo tanto $(c_{n}x_{n})_{n \in \NN} \in \ell^{1}$
+
+  Notemos que la funcion esta bien definida, peus al $(c_{n} y_{n}) \in \ell^{1}$ tenemos que la series es absolutamente
+  convergente y por tanto convergente. Por lo mostrado en la parte $1$ tenemos que $||f_{c}|| \leq ||c_{n}||$
+
+  Considere $c_{n} = f(e_{n})$, Luego tenemos que $c_{n} \leq ||f||, \forall n \in \NN$ y por tanto $(c_{n}) \in \ell^{\infty}$. Considere $(c_{n}) \mapsto f_{c}$, es sobreyectiva por lo anterior y si $\varphi(c) = 0$ entonces $f_{c}(e_{n}) = 0 \forall n \implies c_{n} = 0$.
+\end{sol}
+
+\end{document}

@@ -1,0 +1,98 @@
+\documentclass[a4paper,oneside,10.5pt]{USMArt}
+
+\usepackage{personal}
+\usepackage{comment}
+
+\usepackage{biblatex}
+\addbibresource{bibliografia.bib}
+\nocite{*}
+
+\usepackage[letterpaper, left=2cm, right=2cm]{geometry}
+
+\title{Ayudantía 7 - Analisis I}
+\sigla{MAT-225 }
+\ramo{Analisis I}
+\profesor{Alberto Mercado}
+\semestre{2025-1}
+\author{Jorge Bravo}
+
+\DeclareMathOperator{\Imm}{Im}
+
+\begin{document}
+
+\maketitle
+\begin{prob}
+\end{prob}
+
+\begin{sol}
+\end{sol}
+
+\begin{prob}
+  Sea $(H, \inner{\cdot}{\cdot})$ un espacio de Hilbert. Para un conjunto $C \subseteq H$ se define su polar mediante
+  \begin{equation*}
+    C^{\circ} := \{x^{*} \in H \; | \; \inner{x}{x^{*}} \leq 1, \forall x \in C\}
+  \end{equation*}
+
+  \begin{enumerate}
+    \item Demuestre que para todo $C \subseteq H$ se tiene que $C^{\circ}$ es un conjunto convexo cerrado de $H$
+          y ademas $0 \in C^{\circ}$
+    \item Pruebe que $C \subseteq (C^{\circ})^{\circ}$
+    \item Si $0 \in C$ y ademas $C$ es convexo y cerrado, demuestre que si $x \notin C$, entonces existe $\overline{x} \in H \setminus \{0\}$ tal que
+          \begin{equation*}
+            \inner{x}{\overline{x}} > 1 \geq \inner{y}{\overline{x}}, \forall y \in C
+          \end{equation*}
+          Es decir, $\overline{x} \in C^{\circ}$
+    \item Si $0 \in C$ y ademas $C$ es convexo y cerrado, entonces $C = (C^{\circ})^{\circ}$
+    
+  \end{enumerate}
+\end{prob}
+
+\begin{sol}\hfill
+  \begin{enumerate}
+    \item Sean $x^{*}, y^{*} \in C^{\circ}$ y $\lambda \in [0, 1]$, comprobemos que es convexo. Sea $x \in C$, luego
+          tenemos que
+          \begin{equation*}
+            \inner{x}{\lambda x^{*} + (1 - \lambda) y^{*}} = \lambda \inner{x}{x^{*}} + (1 - \lambda) \inner{x}{y^{*}} \leq \lambda + (1 - \lambda) = 1
+          \end{equation*}
+
+          Por lo tanto $\lambda x^{*} + (1 - \lambda) y^{*} \in C^{\circ}$, es decir $C^{\circ}$ es convexo. Notemos que
+          \begin{equation*}
+            C^{\circ} = \bigcap_{x \in X} \ell^{-1}_{x}((-\infty, 1])
+          \end{equation*}
+
+          Donde $\ell_{x}(y) = \inner{y}{x}$. Por continuidad y linealidad de esos operadores, $\ell_{x}^{-1}((-\infty, 1])$ es cerrado,  dado que la intersección arbitraria de cerrados es cerrada, tenemos que $C^{\circ}$ es
+          cerrado.
+
+          Notemos que $0 \in C^{\circ}$ para cualquier conjunto $C$, pues $\inner{x}{0} = 0 \leq 1$
+
+    \item Sea $x \in C$ y $x^{*} \in C^{\circ}$, luego tenemos que
+          \begin{equation*}
+            \inner{x^{*}}{x} = \inner{x}{x^{*}} \leq 1
+          \end{equation*}
+
+          Dado que $x^{*} \in C^{\circ}$ fue arbitrario, tenemos que $x \in (C^{\circ})^{\circ}$
+
+    \item Por el Teorema de Hahn-Banach Geometrico tenemos que existe $\ell \in H^{*} \setminus \{0\}$ y $\gamma \in \RR^{>0}$ tal que
+          \begin{equation*}
+            \ell(x) > \gamma > \ell(y), \forall y \in C
+          \end{equation*}
+
+          Dado que $0 \in C \implies \gamma > 0$. Por el teorema de representacion de Riesz, sabemos que existe
+          $\overline{x} \in H \setminus \{0\}$ tal que $\ell(\cdot) = \inner{\cdot}{\overline{x}}$, es decir
+          \begin{equation*}
+            \inner{x}{\overline{x}} < \gamma < \ell(y), \forall y \in C
+          \end{equation*}
+
+          multiplicando por $\frac{2}{\inner{x}{\overline{x}}} > 0$, tenemos que
+          \begin{equation*}
+            \inner{x}{\frac{2\overline{x}}{\inner{x}{\overline{x}}}} > 1 \geq \inner{y}{\frac{2\overline{x}}{\inner{x}{\overline{x}}}}, \forall y \in C
+          \end{equation*}
+
+          Con lo que tenemos el resultado.
+
+    \item Sea $x \in (C^{\circ})^{\circ}$, si $x \notin C$, por la parte anterior tenemos que existe $\overline{x} \in C^{\circ}$ tal que $\inner{x}{\overline{x}} > 1$, lo cual contradice el hecho que $x \in (C^{\circ})^{\circ}$. Por
+          lo tanto se tienen las 2 inclusiones y la igualdad.
+  \end{enumerate}
+\end{sol}
+
+\end{document}

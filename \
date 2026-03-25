@@ -1,0 +1,204 @@
+\documentclass[a4paper,oneside,10.5pt]{USMArt}
+
+\usepackage{personal}
+\usepackage{comment}
+
+\usepackage[letterpaper, left=2cm, right=2cm]{geometry}
+
+\title{Ayudantía 2 - Analisis I}
+\sigla{MAT-225 }
+\ramo{Analisis I}
+\profesor{Sebastian Opazo}
+\semestre{2026-1}
+\author{Jorge Bravo}
+
+\begin{document}
+
+\maketitle
+\begin{defi}[Conjunto Denso]
+  Sea $(X, d)$ un espacio métrico, decimos que $D \subseteq X$ es denso si y solamente si
+  \begin{equation*}
+    \overline{D} = X
+  \end{equation*}
+  Expandiendo las definiciones, esto es equivalente a que para todo $x \in X$ y para todo $\varepsilon > 0$
+  \begin{equation*}
+    B(x, \varepsilon) \cap D \neq \emptyset
+  \end{equation*}
+\end{defi}
+
+\begin{obs}
+  La idea de la anterior definición es que cualquier elemento de $X$ puede ser aproximado mediante elementos
+  en $D$.
+\end{obs}
+
+\begin{ejemplo}
+Considere $\RR$ con la métrica usual, luego $\QQ \subseteq \RR$ es denso, pues $\overline{\QQ} = \RR$.
+\end{ejemplo}
+
+\begin{defi}[Denso en ninguna parte]
+  Sea $(X, d)$ un espacio metrico y $E \subseteq X$. $E$ se dice denso en ninguna parte si y solamente si
+  \begin{equation*}
+    \operatorname{int}(\overline{E}) = \emptyset
+  \end{equation*}
+\end{defi}
+
+\begin{ejemplo}
+  Considere $\RR$ con la métrica usual y $\ZZ \subseteq \RR$. Notamos que $\overline{\ZZ} = \ZZ$ pues si consideramos $x \in \RR \setminus \ZZ$ podemos considerar una vencidas abierta que lo aislé de $\lceil x \rceil$ y $\lfloor x \rfloor$. Luego tenemos que $\operatorname{int}(\overline{\ZZ}) = \operatorname{int}(\ZZ) = \emptyset$. Es decir $\ZZ$ es denso en ninguna parte como subconjunto de $\RR$ con
+  la métrica usual.
+\end{ejemplo}
+
+\begin{defi}[Separabilidad]
+  Sea $(X, d)$ un espacio métrico. $X$ se dice separable si existe $D \subseteq X$ denso y contable.
+\end{defi}
+
+\begin{ejemplo}
+  Por el ejemplo $(1)$, sabemos que $\QQ \subseteq \RR$ es denso en $\RR$, dado que $\QQ$ es contable tenemos
+  que $\RR$ con la métrica usual es separable.
+\end{ejemplo}
+
+\begin{ejemplo}[*]
+  Consideremos $\mathcal{C}([0, 1])$ con la norma del supremo. Luego gracias al teorema de Stone-Weirstrass
+  sabemos que los polinomios con coeficientes reales son densos en este espacio. Aproximando todos los coeficientes por numeros racionales tenemos que todo polinomio con coeficientes reales se puede aproximar
+  por polinomio con coeficientes racionales. Los polinomios con coeficientes racionales son contables y por
+  tanto $\mathcal{C}[0, 1]$ es separable
+\end{ejemplo}
+
+\begin{defi}[Punto limite]
+  Sea $(X, d)$ un espacio métrico y $E \subseteq X$. Dado un punto $x \in X$, se dice punto limite si y solamente
+  si para todo $\varepsilon > 0$, $B(x, \varepsilon)$ contiene un elemento de $E$ distinto de $x$.
+\end{defi}
+
+\begin{defi}[Conjunto de puntos limite]
+  Sea $(X, d)$ un espacio metrico y $E \subseteq X$ un subconjunto. Se define
+  \begin{equation*}
+    E' = \{ x \in X \; | \; x \text{ es punto limite de } E\}
+  \end{equation*}
+\end{defi}
+
+\begin{ejemplo}
+  Considere $(0, 1) \cup \{2\} \subseteq \RR$ con la métrica usual, luego $0$ es un punto limite de $(0, 1) \cup \{2\}$. Note que el punto $2$ no es un punto limite, pues $B(2, \frac12)$ no contiene otro punto del conjunto a parte del $2$.
+\end{ejemplo}
+
+\begin{defi}[Conjunto Perfecto]
+  Sea $(X, d)$ un espacio métrico y $E \subseteq X$. $E$ se dice perfecto si y solamente si todo punto de $E$
+  es un punto limite de $E$.
+\end{defi}
+
+\begin{prob}
+  Sea $(X, d)$ un espacio metrico y $D \subseteq X$ un subconjunto. Muestre que $D$ es denso si y solamente si para todo abierto no vacio $\theta \subseteq X$ se tiene que $D \cap \theta \neq \emptyset$.
+\end{prob}
+
+\begin{sol}
+  $(\implies)$ Supongamos que $D$ es denso, sea $\theta \subseteq X$ un abierto no vacio. Tomemos $x \in \theta$, luego existe $\varepsilon > 0$ de tal forma que $B(x, \varepsilon) \subseteq \theta$. Por la densidad
+  de $D$ tenemos que $D \cap B(x, \varepsilon) \neq \emptyset \implies D \cap \theta \neq \emptyset$. Con lo que tenemos el resultado.
+
+  $(\Longleftarrow)$ Supongamos que la interseccion con todo abierto es no vacia, luego dado $x \in X$ y $\varepsilon > 0$, tenemos que $D \cap B(x, \varepsilon) \neq \emptyset$, pues $B(x, \varepsilon)$ es un abierto no vacio. Con lo que se tiene la densidad de $D$.
+\end{sol}
+
+\begin{prob}
+  Sea $(X, d)$ un espacio metrico y $E \subseteq X$ un subconjunto. Muestre que
+  \begin{equation*}
+    \overline{E} = E \cup E'
+  \end{equation*}
+\end{prob}
+
+\begin{sol}
+  
+\end{sol}
+
+\begin{prob}
+  Sea $(X, d)$ un espacio metrico. Muestre que $E \subseteq X$ es denso en ninguna parte si y solo si $X \setminus \overline{E}$ es denso.
+\end{prob}
+
+\begin{sol}
+  $(\implies)$ Por contrareciproco, supongamos que $X \setminus \overline{E}$ no es denso, luego existe
+  $x \in X$ y $\varepsilon > 0$ de tal forma que
+  \begin{equation*}
+    B(x, \varepsilon) \cap X \setminus \overline{E} = \emptyset
+  \end{equation*}
+
+  Pero esto implica que $B(x, \varepsilon) \subseteq \overline{E}$, es decir $x \in \operatorname{int}(\overline{E})$ por lo que $E$ es denso en ninguna parte.
+
+  $(\Longleftarrow)$ Supongamos que $X \setminus \overline{E}$ es denso. Luego tenemos que para todo $x \in X$ y todo $\varepsilon > 0$, $B(x, \varepsilon) \cap X \setminus \overline{E} \neq \emptyset$, pero esto implica que $B(x, \varepsilon)$ no esta contenido en $\overline{E}$. con lo que se tiene la densidad en ninguna parte de $E$.
+\end{sol}
+
+\begin{prob}
+  Muestre que la union finita de conjuntos densos en ninguna parte es denso en ninguna parte. De un contraejemplo para la union contable.
+\end{prob}
+
+\begin{sol}
+  Sean $E_1, \cdots, E_n$ densos en ninguna parte. Mostrar la densidad en ninguna parte de $\bigcup_{i = 1}^n E_i$ es equivalente, por el ejercicio anterior, a mostrar la densidad de $X \setminus \overline{\bigcup_{i = 1}^n E_i} = \bigcap_{i=1}^n X \setminus \overline{E}_i$ (notar que el hecho que la union sea finita nos permite distribuir la cerradura). Mostremos que la interseccion \textbf{finita} de abiertos densos es densa. Sean $D_1, \cdots D_n$ abiertos densos. Luego dado $x \in X$ y $\varepsilon > 0$ tenemos que
+  \begin{equation*}
+    B(x, \varepsilon) \cap D_1 \neq \emptyset
+  \end{equation*}
+
+  Pues $D_1$ es denso. Ademas este es abierto, pues $D_1$ es abierto y $B(x, \varepsilon)$ tambien lo es. Definamos
+  \begin{equation*}
+    \theta_1 = B(x, \varepsilon) \cap D_1
+  \end{equation*}
+
+  De manera iterativa definimos
+  \begin{equation*}
+    \theta_{k + 1} = \theta_k \cap D_{k + 1}
+  \end{equation*}
+
+  Dado que $\theta_k$ es abierto no vacio y $D_{k + 1}$ se denso abierto, tenemos que $\theta_{k + 1}$ es abierto no vacio.
+
+  Notemos que
+  \begin{equation*}
+    \theta_n = B(x, \varepsilon) \cap (D_1 \cap \dots \cap D_n) \neq \emptyset
+  \end{equation*}
+
+  Por lo que se tiene la densidad de $\bigcap_{i = 1}^n D_i$.
+\end{sol}
+
+\begin{obs}
+  En general, el resultado anterior es \textbf{falso} cuando reemplazamos la intersección
+  finita por intersección contable. Pero en el caso de que el espacio $(X, d)$ es completo, el resultado es \textbf{verdadero} y tiene el nombre Teorema de Categoría de Baire.
+\end{obs}
+
+\begin{prob}
+  Definimos el conjunto de los numeros diadicos como
+  \begin{equation*}
+    D := \{\frac{k}{2^n} \in \RR \; | \; k \in \ZZ, n \in \NN\} \subseteq \RR
+   \end{equation*}
+
+   Muestre que $D$ es denso en $[0,1]$
+\end{prob}
+
+\begin{sol}
+  Sea $x \in [0,1]$ y $\varepsilon > 0$. Dado que $\frac{1}{2^n} \to 0$, existe $N \in \NN$ de tal forma que
+  \begin{equation*}
+    \frac{1}{2^n} < \min \{x, \varepsilon\}
+  \end{equation*}
+
+  Considere
+  \begin{equation*}
+    k = \max \{d \in \NN \; | \; \frac{d}{2^n} < x\}
+  \end{equation*}
+
+  Notemos que este máximo existe, pues el conjunto es no vacio ($1$ pertenece a este) y es finito, pues si $d > 2^n$ tenemos que $\frac{d}{2^n} > 1$.
+
+  Ahora veamos que
+  \begin{equation*}
+    |x - \frac{k}{2^n}| \leq \frac{1}{2^n}
+  \end{equation*}
+
+  En efecto, pues si esto no fuera asi tendriamos que
+  \begin{equation*}
+    |x - \frac{k}{2^n}| = x - \frac{k}{2^n} > \frac{1}{2^n} \implies x > \frac{k + 1}{2^n}
+  \end{equation*}
+
+  Lo cual contradice la maximalidad de $k$.
+
+
+  Dado que $\frac{1}{2^n} < \varepsilon$ tenemos que $\frac{k}{2^n} \in B(x, \varepsilon)$. Con lo que se tiene
+  la densidad en $[0,1]$
+\end{sol}
+
+\begin{obs}
+  Notemos que en verdad demostramos algo mas general, en ningun momento usamos ninguna propiedad inherente a $\frac{1}{2^{n}}$, solo usamos que $\frac{1}{2^{n}} \to 0$, por lo que pudimos reemplazar la sucesi\'on $\frac{1}{2^{n}}$ por cualquier sucesi\'on $(a_{n})$, tal que $a_{n} \to 0$ y considerar el conjunto
+  $\{ka_{n} \; | \; k \in \ZZ, n \in \NN\}$
+\end{obs}
+
+\end{document}

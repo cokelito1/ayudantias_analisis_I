@@ -1,0 +1,132 @@
+\documentclass[a4paper,oneside,10.5pt]{USMArt}
+
+\usepackage{personal}
+\usepackage{comment}
+
+\usepackage{biblatex}
+\addbibresource{bibliografia.bib}
+\nocite{*}
+
+\usepackage[letterpaper, left=2cm, right=2cm]{geometry}
+
+\title{Ayudantía 5 - Analisis I}
+\sigla{MAT-225 }
+\ramo{Analisis I}
+\profesor{Alberto Mercado}
+\semestre{2025-1}
+\author{Jorge Bravo}
+
+\DeclareMathOperator{\Imm}{Im}
+
+\begin{document}
+
+\maketitle
+
+\begin{prob}
+  Considere $\ell^{2}$ como un espacio de Hilbert. Definimos el siguiente operador
+  \begin{gather*}
+    S : \ell^{2} \to \ell^{2}\\
+    (x_{1}, x_{2}, x_{3}, \dots) \mapsto (x_{2}, x_{3}, \dots)
+  \end{gather*}
+
+  Muestre que esta bien definido, es lineal continuo y calculo su adjunta. Recuerde que la adjunta de un operador $T : H \to H$ esta definido de manera unica por la propiedad
+  \begin{equation*}
+    \inner{Tx}{y} = \inner{x}{T^{*}y}, \forall x, y \in H
+  \end{equation*}
+\end{prob}
+
+\begin{sol}
+  Que el operador esta bien definido y es lineal continuo es directo. Calculemos su adjunta, entonces queremos que
+  dado $x, y \in \ell^{2}$
+  \begin{equation*}
+    \sum_{n = 1}^{\infty} S(x)_{n} \cdot y_{n} = \sum_{n = 1}^{\infty} x_{n} \cdot S^{*}(y)_{n}
+  \end{equation*}
+
+  Pero nosotros sabemos que $S(x)_{n} = x_{n + 1}$ por la definición del operador, por lo tanto
+  \begin{equation*}
+    \sum_{n = 1}^{\infty} S(x)_{n} \cdot y_{n} = \sum_{n = 1}^{{\infty}} x_{n + 1} \cdot y_{n} = \sum_{n = 2}^{\infty} x_{n} \cdot y_{n - 1}
+  \end{equation*}
+
+  Por lo tanto el operador adjunto de $S$ sera el siguiente
+  \begin{gather*}
+    S^{*} : \ell^{2} \to \ell^{2}\\
+    (x_{1}, ...) \mapsto (0, x_{1}, x_{2}, ...)
+  \end{gather*}
+
+  Esto pues
+  \begin{equation*}
+    \inner{x}{S^{*}y} = \sum_{n = 1}^{\infty} x_{n} \cdot (S^{*}y)_{n} = \sum_{n = 2}^{\infty} \cdot y_{n - 1}
+  \end{equation*}
+
+  Es decir
+  \begin{equation*}
+    \inner{Sx}{y} = \inner{x}{S^{*}y}
+  \end{equation*}
+\end{sol}
+
+\begin{prob}
+  Sea $(X, \inner{\cdot}{\cdot})$ un espacio de Hilbert, $\ell \in X^{*} \setminus \{0\}$, sea $\gamma \in \RR$ y sea
+  \begin{equation*}
+    C = \{x \in X \; | \; \ell(x) \leq \gamma\}
+  \end{equation*}
+
+  \begin{enumerate}
+    \item Demuestre que existe $y \in X$ tal que
+          \begin{equation*}
+            x \in C \iff \inner{x}{y} \leq \gamma
+          \end{equation*}
+    \item Demuestre que, para todo $x \in X$, x tiene una única proyección sobre $C$ y que está dada por
+          \begin{equation*}
+            P_{C}x = \begin{cases}
+              x + \frac{\gamma - \inner{x}{y}}{||y||^{2}}y & \text{ si } \inner{x}{y} > \gamma\\
+              x & \text{ si } \inner{x}{y} \leq \gamma
+            \end{cases}
+          \end{equation*}
+  \end{enumerate}
+\end{prob}
+
+\begin{sol}\hfill
+  \begin{enumerate}
+    \item Dado que estamos en un espacio de Hilbert, tenemos que por el teorema de representación de Riesz, que existe $y \in X$ tal que $\ell(x) = \inner{x}{y}, \forall x \in X$, luego tenemos que
+          \begin{equation*}
+            C = \{x \in X \; | \; \inner{x}{y} \leq \gamma\}
+          \end{equation*}
+
+          es decir, tenemos lo pedido.
+
+    \item Mostremos que el conjunto $C$ es cerrado, convexo y no vacio. Dado que el funcional es no nulo, tenemos que
+          es sobreyectivo y por lo tanto $C$ es no vacio. $C$ es cerrado pues
+          \begin{equation*}
+            C = \ell^{-1}((-\infty, \gamma])
+          \end{equation*}
+
+          Dado que $\ell$ es continuo y $(-\infty, \gamma]$ es cerrado en $\RR$, tenemos que $C$ es cerrado. Comprobemos
+          que es convexo, sea $x, z \in C$ y $\lambda \in [0, 1]$, luego tenemos que
+          \begin{equation*}
+            \ell(\lambda x + (1 - \lambda) z) = \lambda \ell(x) + (1 - \lambda) \ell(z) \leq \lambda \gamma + \gamma - \lambda \gamma = \gamma
+          \end{equation*}
+
+          Por lo tanto $\lambda x + (1 - \lambda z) \in C$, es decir $C$ es convexo. Por teorema de proyección en espacios de Hilbert, existe una unica proyeccion para todo elemento $x \in X$. Verifiquemos que nuestra propuesta a proyeccion cumple la caracterización.
+
+          Sea $z \in C$ y $x \in X$, luego queremos ver que
+          \begin{equation*}
+            \inner{z - P_{C}x}{x - P_{C}x} \leq 0
+          \end{equation*}
+
+          Notamos que si $\inner{x}{y} \leq \gamma$, entonces trivialmente se tiene la desigualdad, pues $P_{C}x = x$,
+          por lo tanto investigaremos el caso cuando $\inner{x}{y} > \gamma$.
+
+          \begin{align*}
+            \inner{z - P_{C}x}{x - P_{c}x} &= \inner{z - P_{C}x}{-\frac{\gamma - \inner{x}{y}}{||y||^{2}}y}\\
+                                           &= (\frac{\inner{x}{y} - \gamma}{||y||^{2}})\inner{z - P_{C}x}{y}\\
+                                           &= (\frac{\inner{x}{y} - \gamma}{||y||^{2}})(\inner{z}{y} - \inner{x + \frac{\gamma - \inner{x}{y}}{||y||^{2}}y}{y})\\
+                                           &= (\frac{\inner{x}{y} - \gamma}{||y||^{2}})(\inner{z}{y} - \inner{x}{y} - \gamma + \inner{x}{y})\\
+                                           &= (\frac{\inner{x}{y} - \gamma}{||y||^{2}})(\inner{z}{y} - \gamma)\\
+                                           &\leq 0
+          \end{align*}
+
+          Notamos que el factor de la izquierda es positivo, pues $\inner{x}{y} > \gamma$ por supusición y dado que $z \in C$ se tiene que $\inner{z}{y} \leq \gamma$, por lo tanto la expresion es negativa y tenemos lo que queriamos.
+  \end{enumerate}
+\end{sol}
+
+\end{document}
