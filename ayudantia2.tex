@@ -80,17 +80,8 @@ Considere $\RR$ con la métrica usual, luego $\QQ \subseteq \RR$ es denso, pues 
 \end{ejemplo}
 
 \begin{defi}[Conjunto Perfecto]
-  Sea $(X, d)$ un espacio métrico y $E \subseteq X$. $E$ se dice perfecto si y solamente si todo punto de $E$
-  es un punto limite de $E$.
+  Sea $(X, d)$ un espacio métrico y $E \subseteq X$. $E$ se dice perfecto si y solamente si $E = E'$
 \end{defi}
-
-\begin{prob}
-Considere $E = \{\frac{1}{n} \; | \; n \in \NN\} \subseteq \RR$
-\begin{enumerate}
-  \item Encuentre los puntos limites de $E$
-        \item Encuentre $\overline{E}$
-\end{enumerate}
-\end{prob}
 
 \begin{prob}
   Sea $(X, d)$ un espacio metrico y $D \subseteq X$ un subconjunto. Muestre que $D$ es denso si y solamente si para todo abierto no vacio $\theta \subseteq X$ se tiene que $D \cap \theta \neq \emptyset$.
@@ -100,7 +91,7 @@ Considere $E = \{\frac{1}{n} \; | \; n \in \NN\} \subseteq \RR$
   $(\implies)$ Supongamos que $D$ es denso, sea $\theta \subseteq X$ un abierto no vacio. Tomemos $x \in \theta$, luego existe $\varepsilon > 0$ de tal forma que $B(x, \varepsilon) \subseteq \theta$. Por la densidad
   de $D$ tenemos que $D \cap B(x, \varepsilon) \neq \emptyset \implies D \cap \theta \neq \emptyset$. Con lo que tenemos el resultado.
 
-  $()$ Supongamos que la interseccion con todo abierto es no vacia, luego dado $x \in X$ y $\varepsilon > 0$, tenemos que $D \cap B(x, \varepsilon) \neq \emptyset$, pues $B(x, \varepsilon)$ es un abierto no vacio. Con lo que se tiene la densidad de $D$.
+  $(\Longleftarrow)$ Supongamos que la interseccion con todo abierto es no vacia, luego dado $x \in X$ y $\varepsilon > 0$, tenemos que $D \cap B(x, \varepsilon) \neq \emptyset$, pues $B(x, \varepsilon)$ es un abierto no vacio. Con lo que se tiene la densidad de $D$.
 \end{sol}
 
 \begin{prob}
@@ -111,7 +102,14 @@ Considere $E = \{\frac{1}{n} \; | \; n \in \NN\} \subseteq \RR$
 \end{prob}
 
 \begin{sol}
-  
+  Mostremos la doble contenci\'on. Sea $x \in \overline{E}$, si $x \in E$, entonces $x \in E \cup E'$. Si $x \notin E$,
+  entonces (por definici\'on de cerradura), para todo $\varepsilon > 0$, $B(x, \varepsilon) \cap E \neq \emptyset$
+  pero, como $x \notin E$, el elemento que esta en la intersecc\'on a de ser distinto a $x$, esto implica que $x \in E'$.
+
+  Ahora supongamos que $x \in E \cup E'$, si $x \in E$ entonces $x \in \overline{E}$ por proposicion de clases.
+  Si $x \in E'$, entonces tenemos que para todo $\varepsilon > 0$, $B(x, \varepsilon) \cap E$ contiene un elemento distinto de $x$, en particular la intersecci\'on es no vacia y tenemos que $x \in \overline{E}$.
+
+  Con lo que tenemos ambas contenciones.
 \end{sol}
 
 \begin{prob}
@@ -125,9 +123,9 @@ Considere $E = \{\frac{1}{n} \; | \; n \in \NN\} \subseteq \RR$
     B(x, \varepsilon) \cap X \setminus \overline{E} = \emptyset
   \end{equation*}
 
-  Pero esto implica que $B(x, \varepsilon) \subseteq \overline{E}$, es decir $x \operatorname{int}(\overline{E})$ por lo que $E$ es denso en ninguna parte.
+  Pero esto implica que $B(x, \varepsilon) \subseteq \overline{E}$, es decir $x \in \operatorname{int}(\overline{E})$ por lo que $E$ es denso en ninguna parte.
 
-  $()$ Supongamos que $X \setminus \overline{E}$ es denso. Luego tenemos que para todo $x \in X$ y todo $\varepsilon > 0$, $B(x, \varepsilon) \cap X \setminus \overline{E} \neq \emptyset$, pero esto implica que $B(x, \varepsilon)$ no esta contenido en $\overline{E}$. con lo que se tiene la densidad en ninguna parte de $E$.
+  $(\Longleftarrow)$ Supongamos que $X \setminus \overline{E}$ es denso. Luego tenemos que para todo $x \in X$ y todo $\varepsilon > 0$, $B(x, \varepsilon) \cap X \setminus \overline{E} \neq \emptyset$, pero esto implica que $B(x, \varepsilon)$ no esta contenido en $\overline{E}$. con lo que se tiene la densidad en ninguna parte de $E$.
 \end{sol}
 
 \begin{prob}
@@ -160,6 +158,11 @@ Considere $E = \{\frac{1}{n} \; | \; n \in \NN\} \subseteq \RR$
   Por lo que se tiene la densidad de $\bigcap_{i = 1}^n D_i$.
 \end{sol}
 
+\begin{obs}
+  En general, el resultado anterior es \textbf{falso} cuando reemplazamos la intersección
+  finita por intersección contable. Pero en el caso de que el espacio $(X, d)$ es completo, el resultado es \textbf{verdadero} y tiene el nombre Teorema de Categoría de Baire.
+\end{obs}
+
 \begin{prob}
   Definimos el conjunto de los numeros diadicos como
   \begin{equation*}
@@ -173,7 +176,7 @@ Considere $E = \{\frac{1}{n} \; | \; n \in \NN\} \subseteq \RR$
   Sea $x \in [0,1]$ y $\varepsilon > 0$. Dado que $\frac{1}{2^n} \to 0$, existe $N \in \NN$ de tal forma que
   \begin{equation*}
     \frac{1}{2^n} < \min \{x, \varepsilon\}
-  \end{equation*}la i
+  \end{equation*}
 
   Considere
   \begin{equation*}
@@ -199,17 +202,9 @@ Considere $E = \{\frac{1}{n} \; | \; n \in \NN\} \subseteq \RR$
   la densidad en $[0,1]$
 \end{sol}
 
-
-\begin{prob}
-  Se define el conjunto de Cantor como
-  \begin{equation*}
-    \mathcal{C} = \bigcap_{n = 1}^\infty C_n
-  \end{equation*}
-
-  Donde se define $C_1 = [0, 1]$ y $C_{n+1} = \frac{C_n}{3} \cup (\frac23 + \frac{C_n}{3})$.
-
-  
-  Muestre que el conjunto de cantor es nunca denso en $[0,1]$.
-\end{prob}
+\begin{obs}
+  Notemos que en verdad demostramos algo m\'as general, en ningún momento usamos ninguna propiedad inherente a $\frac{1}{2^{n}}$, solo usamos que $\frac{1}{2^{n}} \to 0$ y que $a_{n} > 0$, por lo que pudimos reemplazar la sucesi\'on $\frac{1}{2^{n}}$ por cualquier sucesi\'on $(a_{n})$, tal que $a_{n} \to 0$ y considerar el conjunto
+  $\{ka_{n} \; | \; k \in \ZZ, n \in \NN\}$
+\end{obs}
 
 \end{document}
